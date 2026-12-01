@@ -34,7 +34,11 @@ cp env.template .env.local
 
 #### Option A: JSON File Storage (Default)
 
-No additional setup needed. Data is stored in `data/db.json`.
+Data is stored in `data/db.json` (gitignored). Create it from the example template:
+
+```bash
+cp data/db.example.json data/db.json
+```
 
 ```bash
 # In .env.local
@@ -146,7 +150,8 @@ src/
 └── proxy.ts               # Authentication middleware
 
 data/
-└── db.json                # JSON storage (if USE_FIRESTORE=false)
+├── db.json                # JSON storage — gitignored, create from db.example.json
+└── db.example.json        # Empty database template
 
 scripts/
 └── migrate-to-firestore.js # Data migration script

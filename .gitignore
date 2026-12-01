@@ -28,6 +28,9 @@
 .claude/
 CLAUDE.md
 
+# local JSON database (use data/db.example.json as template)
+data/db.json
+
 # debug
 npm-debug.log*
 yarn-debug.log*
