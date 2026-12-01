@@ -245,7 +245,7 @@ export default function SessionStats({ refreshTrigger, sessionId, defaultExpande
                             <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
                                 <div className="flex-1">
                                     <div className="text-xs font-semibold text-gray-700">Fatigue Management</div>
-                                    <div className="text-xs text-gray-500">No three games in a row</div>
+                                    <div className="text-xs text-gray-500">No three matches in a row</div>
                                 </div>
                                 <div className="flex items-center gap-2">
                                     <span className="text-xs text-gray-600">
@@ -312,7 +312,7 @@ export default function SessionStats({ refreshTrigger, sessionId, defaultExpande
                         </h3>
                         <div className="space-y-3">
                             <div className="p-3 bg-gray-50 rounded-lg">
-                                <h4 className="text-xs font-semibold text-gray-600 mb-2">Games Played per Player</h4>
+                                <h4 className="text-xs font-semibold text-gray-600 mb-2">Matches Played per Player</h4>
                                 <div className="grid grid-cols-2 gap-4 text-xs">
                                     <div>
                                         <span className="text-gray-500">Min:</span>
@@ -342,7 +342,7 @@ export default function SessionStats({ refreshTrigger, sessionId, defaultExpande
                             <div className="p-3 bg-gray-50 rounded-lg">
                                 <h4 className="text-xs font-semibold text-gray-600 mb-2 flex items-center gap-1">
                                     <Clock className="w-3 h-3" />
-                                    Wait Time Between Games
+                                    Wait Time Between Matches
                                 </h4>
                                 <div className="grid grid-cols-2 gap-4 text-xs">
                                     <div>

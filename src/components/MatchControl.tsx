@@ -383,7 +383,7 @@ export default function MatchControl({ onUpdate, refreshTrigger, sessionId }: Ma
     };
 
     const getNames = (ids: string[]) => {
-        return ids.map(nameWithDupr).join(' & ');
+        return ids.map(id => allPlayers.find(p => p.id === id)?.name || 'Unknown').join(' & ');
     };
 
     const teamAvg = (ids: string[]) => ids.filter(Boolean).reduce((acc, id) => acc + ratingOf(id), 0) / Math.max(1, ids.filter(Boolean).length);
@@ -422,7 +422,7 @@ export default function MatchControl({ onUpdate, refreshTrigger, sessionId }: Ma
                     <div className="mt-4 border-t pt-4 space-y-4">
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div className="bg-gray-50 border border-gray-200 rounded-lg p-3">
-                                <h3 className="text-sm font-semibold text-gray-700 mb-2 flex justify-between"><span>Team 1</span><span className="font-normal text-gray-500">DUPR prom. {teamAvg(pendingProposal.team1).toFixed(3)}</span></h3>
+                                <h3 className="text-sm font-semibold text-gray-700 mb-2">Team 1</h3>
                                 <div className="space-y-2">
                                     {[0, 1].map(index => (
                                         <select
@@ -433,7 +433,7 @@ export default function MatchControl({ onUpdate, refreshTrigger, sessionId }: Ma
                                         >
                                             {pendingProposal.availablePlayerIds.map(playerId => (
                                                 <option key={playerId} value={playerId}>
-                                                    {nameWithDupr(playerId)}
+                                                    {allPlayers.find(p => p.id === playerId)?.name || 'Unknown'}
                                                 </option>
                                             ))}
                                         </select>
@@ -442,7 +442,7 @@ export default function MatchControl({ onUpdate, refreshTrigger, sessionId }: Ma
                             </div>
 
                             <div className="bg-gray-50 border border-gray-200 rounded-lg p-3">
-                                <h3 className="text-sm font-semibold text-gray-700 mb-2 flex justify-between"><span>Team 2</span><span className="font-normal text-gray-500">DUPR prom. {teamAvg(pendingProposal.team2).toFixed(3)}</span></h3>
+                                <h3 className="text-sm font-semibold text-gray-700 mb-2">Team 2</h3>
                                 <div className="space-y-2">
                                     {[0, 1].map(index => (
                                         <select
@@ -453,7 +453,7 @@ export default function MatchControl({ onUpdate, refreshTrigger, sessionId }: Ma
                                         >
                                             {pendingProposal.availablePlayerIds.map(playerId => (
                                                 <option key={playerId} value={playerId}>
-                                                    {nameWithDupr(playerId)}
+                                                    {allPlayers.find(p => p.id === playerId)?.name || 'Unknown'}
                                                 </option>
                                             ))}
                                         </select>
@@ -651,7 +651,7 @@ function RatingSummaryCard({ summary, onClose }: { summary: RatingSummary; onClo
         <div className="mb-6 rounded-xl border border-teal-200 bg-teal-50 p-4">
             <div className="mb-3 flex items-start justify-between gap-2">
                 <div>
-                    <h3 className="font-bold text-teal-900">Movimientos DUPR-alt</h3>
+                    <h3 className="font-bold text-teal-900">DUPR movements</h3>
                     <p className="text-sm text-teal-800">
                         <span className={winner === 1 ? 'font-semibold' : ''}>{teamNames(1)}</span>
                         {' '}{summary.score1}–{summary.score2}{' '}
@@ -665,10 +665,10 @@ function RatingSummaryCard({ summary, onClose }: { summary: RatingSummary; onClo
             <table className="w-full text-sm tabular-nums">
                 <thead>
                     <tr className="text-left text-xs uppercase tracking-wide text-teal-700">
-                        <th className="pb-1 font-medium">Jugador</th>
+                        <th className="pb-1 font-medium">Player</th>
                         <th className="pb-1 text-right font-medium">Rating</th>
                         <th className="pb-1 text-right font-medium">Δ</th>
-                        <th className="pb-1 text-right font-medium">Puesto</th>
+                        <th className="pb-1 text-right font-medium">Rank</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -695,7 +695,7 @@ function RatingSummaryCard({ summary, onClose }: { summary: RatingSummary; onClo
                                     {ra === null ? '—' : (
                                         <>
                                             #{ra}
-                                            {rankDelta === null ? (rb === null ? <span className="ml-1 text-xs text-teal-600">nuevo</span> : null)
+                                            {rankDelta === null ? (rb === null ? <span className="ml-1 text-xs text-teal-600">new</span> : null)
                                                 : rankDelta > 0 ? <span className="ml-1 text-xs text-emerald-700">▲{rankDelta}</span>
                                                 : rankDelta < 0 ? <span className="ml-1 text-xs text-red-600">▼{-rankDelta}</span>
                                                 : <span className="ml-1 text-xs text-gray-400">=</span>}

@@ -3,6 +3,7 @@ import { NextResponse } from 'next/server';
 import { db } from '@/lib/storage';
 import { Match } from '@/lib/types';
 import { v4 as uuidv4 } from 'uuid';
+import { invalidateDuprCache } from '@/lib/dupr-cache';
 
 export async function GET(request: Request) {
     const { searchParams } = new URL(request.url);
@@ -149,6 +150,7 @@ export async function PUT(request: Request) {
 
     // Save the match *after* we use old info
     await db.updateMatch(body);
+    invalidateDuprCache();
 
     return NextResponse.json({ success: true });
 }

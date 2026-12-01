@@ -112,7 +112,7 @@ export default function SessionManager() {
                             href="/ranking"
                             className="inline-flex items-center gap-2 bg-gradient-to-r from-teal-600 to-cyan-700 text-white font-bold px-8 py-4 rounded-xl shadow-lg hover:from-teal-700 hover:to-cyan-800 transition-all transform hover:scale-105"
                         >
-                            Ranking DUPR-alt
+                            Ranking DUPR
                             <ArrowRight className="w-5 h-5" />
                         </Link>
                     </div>

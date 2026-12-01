@@ -41,11 +41,11 @@ function SessionRankingInfo() {
                 <div className="mt-3 text-sm text-gray-600 space-y-2">
                     <p>Players are ranked by three criteria in order of priority:</p>
                     <ol className="list-decimal list-inside space-y-1 ml-1">
-                        <li><span className="font-semibold text-blue-600">Win %</span> — primary. Who won the most of the games they played.</li>
-                        <li><span className="font-semibold text-gray-700">Games played</span> — first tie-break. More games played wins the tie, rewarding participation.</li>
+                        <li><span className="font-semibold text-blue-600">Win %</span> — primary. Who won the most of the matches they played.</li>
+                        <li><span className="font-semibold text-gray-700">Matches played</span> — first tie-break. More matches played wins the tie, rewarding participation.</li>
                         <li><span className="font-semibold text-purple-600">Pts/G</span> — second tie-break. Higher points per game reflects stronger winning margins.</li>
                     </ol>
-                    <p className="text-gray-400 italic text-xs">Example: a player who went 8-2 ranks above one who went 3-0, because they proved consistency over more games.</p>
+                    <p className="text-gray-400 italic text-xs">Example: a player who went 8-2 ranks above one who went 3-0, because they proved consistency over more matches.</p>
                 </div>
             )}
         </div>
@@ -223,18 +223,18 @@ export default function Leaderboard({ refreshTrigger, sessionId, showAllTime }: 
                         <span className="font-bold text-gray-800">How Bayesian Ranking is calculated</span>
                     </div>
                     <p className="mb-3">
-                        Raw win rate can be misleading for players with few games. The Bayesian ranking adjusts each player's win rate toward the league average, weighted by how many games they've played.
+                        Raw win rate can be misleading for players with few matches. The Bayesian ranking adjusts each player's win rate toward the league average, weighted by how many matches they've played.
                     </p>
                     <div className="bg-gray-50 rounded-lg p-3 font-mono text-center text-gray-700 mb-3">
                         Bayesian = (C × league_avg + wins) / (C + games)
                     </div>
                     <ul className="space-y-1 text-gray-500">
-                        <li><span className="font-semibold text-gray-700">C</span> — average games played across all players = <span className="text-orange-500 font-semibold">{C.toFixed(1)}</span></li>
-                        <li><span className="font-semibold text-gray-700">league_avg</span> — total wins ÷ total games = <span className="text-orange-500 font-semibold">{(globalMeanWr * 100).toFixed(1)}%</span></li>
+                        <li><span className="font-semibold text-gray-700">C</span> — average matches played across all players = <span className="text-orange-500 font-semibold">{C.toFixed(1)}</span></li>
+                        <li><span className="font-semibold text-gray-700">league_avg</span> — total wins ÷ total matches = <span className="text-orange-500 font-semibold">{(globalMeanWr * 100).toFixed(1)}%</span></li>
                         <li><span className="font-semibold text-gray-700">wins / games</span> — the individual player's record</li>
                     </ul>
                     <p className="mt-3 text-gray-400 italic">
-                        A player with few games is pulled toward the league average. As they play more, their Bayesian score converges to their true win rate.
+                        A player with few matches is pulled toward the league average. As they play more, their Bayesian score converges to their true win rate.
                     </p>
                 </div>
             )}

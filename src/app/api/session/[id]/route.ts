@@ -2,6 +2,7 @@
 import { NextResponse } from 'next/server';
 import { db } from '@/lib/storage';
 import { Match, Player } from '@/lib/types';
+import { invalidateDuprCache } from '@/lib/dupr-cache';
 
 export async function DELETE(
     request: Request,
@@ -24,6 +25,7 @@ export async function DELETE(
 
     // Recalculate all player stats from remaining matches
     await recalculateAllPlayerStats();
+    invalidateDuprCache();
 
     return NextResponse.json({ success: true });
 }
