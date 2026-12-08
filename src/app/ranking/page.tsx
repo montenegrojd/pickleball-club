@@ -88,22 +88,22 @@ export default function RankingPage() {
                         {error && <p className="p-6 text-red-500">Could not load ranking: {error}</p>}
                         {!data && !error && <p className="p-6 text-gray-400">Calculating…</p>}
                         {data && (
-                            <table className="w-full text-left tabular-nums">
-                                <thead>
-                                    <tr className="border-b border-gray-100 text-xs uppercase tracking-wider text-gray-400">
-                                        <th className="px-4 py-3 font-medium">#</th>
-                                        <th className="px-4 py-3 font-medium">Player</th>
-                                        <th className="px-4 py-3 text-right font-medium">Rating</th>
-                                        <th className="px-4 py-3 text-right font-medium">Games</th>
-                                        <th className="hidden px-4 py-3 font-medium sm:table-cell">Last match</th>
-                                        <th className="px-4 py-3 text-right font-medium">W-L</th>
+                            <table className="w-full text-sm text-left tabular-nums">
+                                <thead className="text-xs text-gray-500 uppercase bg-gray-50">
+                                    <tr>
+                                        <th className="px-3 py-2 font-medium">#</th>
+                                        <th className="px-3 py-2 font-medium">Player</th>
+                                        <th className="px-3 py-2 text-right font-medium">Rating</th>
+                                        <th className="px-3 py-2 text-right font-medium">Games</th>
+                                        <th className="hidden px-3 py-2 font-medium sm:table-cell">Last match</th>
+                                        <th className="px-3 py-2 text-right font-medium">W-L</th>
                                     </tr>
                                 </thead>
-                                <tbody>
+                                <tbody className="divide-y divide-gray-100">
                                     {rows.map((r, i) => (
-                                        <tr key={r.playerId} className="border-b border-gray-50 last:border-0 hover:bg-gray-50 transition-colors">
-                                            <td className="px-4 py-3 text-gray-400 font-medium">{i + 1}</td>
-                                            <td className="px-4 py-3 font-semibold text-gray-800">
+                                        <tr key={r.playerId} className="hover:bg-gray-50">
+                                            <td className="px-3 py-2 text-gray-400 font-medium">{i + 1}</td>
+                                            <td className="px-3 py-2 font-medium text-gray-900">
                                                 {r.name}
                                                 {r.provisional && (
                                                     <span className="ml-2 rounded bg-amber-100 px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-amber-600" title="Fewer than 20 matches: provisional rating">
@@ -111,10 +111,10 @@ export default function RankingPage() {
                                                     </span>
                                                 )}
                                             </td>
-                                            <td className="px-4 py-3 text-right font-bold text-emerald-600">{r.rating.toFixed(3)}</td>
-                                            <td className="px-4 py-3 text-right text-gray-600">{r.matches}</td>
-                                            <td className="hidden px-4 py-3 text-gray-500 sm:table-cell">{fmtShort(r.lastMatch)}</td>
-                                            <td className="px-4 py-3 text-right text-gray-600">{r.wins}–{r.losses}</td>
+                                            <td className="px-3 py-2 text-right font-bold text-emerald-600">{r.rating.toFixed(3)}</td>
+                                            <td className="px-3 py-2 text-right text-gray-600">{r.matches}</td>
+                                            <td className="hidden px-3 py-2 text-gray-500 sm:table-cell">{fmtShort(r.lastMatch)}</td>
+                                            <td className="px-3 py-2 text-right text-gray-600">{r.wins}–{r.losses}</td>
                                         </tr>
                                     ))}
                                 </tbody>
